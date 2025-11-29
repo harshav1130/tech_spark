@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Spark Tambola Host</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    
+</head>
+<body>
+
+    <h1>> TECH_SPARK_TAMBOLA <</h1>
+    
+    <div class="game-container">
+        <div class="spinner-section">
+            <div class="jackpot-window">
+                <div id="current-word-display">PRESS SPIN</div>
+            </div>
+            <button id="spin-btn" onclick="spinTheWheel()">GENERATE WORD</button>
+            <div class="stats-bar">
+                Words Remaining: <span id="remaining-count">100</span>
+            </div>
+        </div>
+
+        <div class="history-section">
+            <h2>CALLED DATABASE</h2>
+            <div id="called-list-container" class="called-list">
+                </div>
+        </div>
+    </div>
+
+
+    <script src="./script.js"></script>
+</body>
+</html>

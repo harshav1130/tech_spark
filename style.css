@@ -1,0 +1,184 @@
+
+:root {
+    --neon-blue: #00f3ff;
+    --neon-purple: #bd00ff;
+    --neon-green: #39ff14;
+    --bg-dark: #0a0a12;
+    --bg-panel: #141420;
+}
+
+body {
+    font-family: 'Share Tech Mono', monospace;
+    background-color: var(--bg-dark);
+    color: var(--neon-blue);
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-image: 
+        linear-gradient(rgba(10, 10, 18, 0.9), rgba(10, 10, 18, 0.9)),
+        url('https://www.transparenttextures.com/patterns/circuit-board.png');
+}
+
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-purple);
+}
+
+.game-container {
+    display: flex;
+    gap: 30px;
+    max-width: 1200px;
+    width: 100%;
+    margin-top: 30px;
+}
+
+/* --- Main Spinner Section --- */
+.spinner-section {
+    flex: 2;
+    background: var(--bg-panel);
+    padding: 40px;
+    border-radius: 15px;
+    border: 2px solid var(--neon-blue);
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.jackpot-window {
+    background: #000;
+    width: 100%;
+    height: 150px;
+    border: 4px solid var(--neon-purple);
+    border-radius: 8px;
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 0 30px rgba(189, 0, 255, 0.5);
+}
+
+/* The text inside the jackpot window */
+#current-word-display {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3.5rem;
+    font-weight: bold;
+    color: var(--neon-green);
+    text-shadow: 0 0 15px var(--neon-green);
+    white-space: nowrap;
+}
+
+/* The flashing animation class */
+.spinning-text {
+    animation: flicker 0.1s infinite alternate;
+    color: rgba(255, 255, 255, 0.5) !important;
+    text-shadow: none !important;
+    font-size: 3rem !important;
+}
+
+@keyframes flicker {
+    0% { opacity: 0.8; }
+    100% { opacity: 1; }
+}
+
+#spin-btn {
+    background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+    border: none;
+    padding: 20px 60px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.5rem;
+    color: white;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px var(--neon-blue);
+    text-transform: uppercase;
+}
+
+#spin-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px var(--neon-purple);
+}
+
+#spin-btn:disabled {
+    background: #555;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* --- History Section --- */
+.history-section {
+    flex: 1;
+    background: var(--bg-panel);
+    padding: 20px;
+    border-radius: 15px;
+    border: 2px solid var(--neon-blue);
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.history-section h2 {
+    text-align: center;
+    border-bottom: 1px solid var(--neon-blue);
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+.called-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.called-token {
+    background: rgba(0, 243, 255, 0.1);
+    border: 1px solid var(--neon-blue);
+    padding: 8px 12px;
+    border-radius: 5px;
+    font-size: 1rem;
+    animation: popIn 0.3s ease-out;
+}
+
+/* Highlights the most recent word in history */
+.called-token.latest {
+    background: var(--neon-purple);
+    color: white;
+    border-color: white;
+    box-shadow: 0 0 10px var(--neon-purple);
+}
+
+@keyframes popIn {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* Footer for stats */
+.stats-bar {
+    margin-top: 20px;
+    font-size: 1.2rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+    .game-container {
+        flex-direction: column;
+    }
+    .jackpot-window {
+        height: 100px;
+    }
+    #current-word-display {
+        font-size: 2.5rem;
+    }
+}
